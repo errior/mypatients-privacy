@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策与技术支持 — 我的患者 (MyPatients)</title>
+  <style>
+    :root {
+      --bg: #fbf7f0;
+      --card: #fffdf9;
+      --ink: #221b15;
+      --muted: #76685a;
+      --accent: #c85a3a;
+      --border: rgba(110, 86, 62, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: linear-gradient(180deg, #fbf7f0 0%, #f3eadc 100%);
+      color: var(--ink);
+      margin: 0;
+      padding: 40px 20px 72px;
+      line-height: 1.78;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header { margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(200, 90, 58, 0.10);
+      border: 1px solid rgba(200, 90, 58, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 18px 0;
+      box-shadow: 0 8px 24px rgba(58, 42, 26, 0.04);
+    }
+    h2 { font-size: 17px; margin: 0 0 10px; color: var(--accent); }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin: 6px 0; }
+    code {
+      background: rgba(110, 86, 62, 0.08);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">纯本地离线加密 · 零数据收集</span>
+      <h1>「我的患者」隐私政策与技术支持</h1>
+      <div class="meta">更新日期：2026年12月14日 · Bundle ID：<code>com.zhaozhiguo.mypatients</code> · 开发者：Zhiguo Zhao</div>
+    </header>
+
+    <div class="card">
+      <h2>核心隐私承诺（Data Not Collected）</h2>
+      <p>「我的患者」（MyPatients）是一款 <strong>100% 纯本地离线运行</strong> 的个人临床笔记与随访日程效率工具。我们<strong>不收集、不上传、不存储、不出售、不共享</strong>您的任何个人或患者数据，无账号注册系统，无云端后台服务器，亦不集成任何第三方统计、广告或追踪 SDK。</p>
+    </div>
+
+    <div class="card">
+      <h2>一、产品定位与非诊疗免责声明</h2>
+      <p>本应用仅面向医务人员提供个人工作备忘、病程整理、检验资料本机归档与复诊提醒等效率辅助功能。本应用<strong>不提供任何医疗诊断、疾病筛查、临床决策、治疗建议或处方服务</strong>，不得替代医疗机构 HIS / EMR 电子病历系统，亦不构成互联网诊疗服务或医疗器械。</p>
+    </div>
+
+    <div class="card">
+      <h2>二、端侧加密存储与脱敏保护</h2>
+      <ul>
+        <li><strong>纯本地硬件加密</strong>：所有文字记录、关键指标、随访日程与附件影像仅保存于当前 iPhone 的受保护沙盒目录（启用 iOS 系统级 <code>NSFileProtectionComplete</code> 硬件加密），数据绝不离开您的设备。</li>
+        <li><strong>AES-256-GCM 加密备份</strong>：当您主动导出迁移备份包（<code>.mypatients</code>）时，应用在本机通过 Apple <code>CryptoKit</code>（AES-256-GCM + HKDF-SHA256）使用您自行设置的口令完成加密（并可选开启姓名脱敏），开发者无法访问或解密任何备份文件。</li>
+        <li><strong>一键防窥保护</strong>：支持不采集身份证号的脱敏建档、Face ID / Touch ID 应用锁、后台切换自动模糊遮罩以及诊室一键姓名/号码打码。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>三、系统权限说明（均按需最小化授权）</h2>
+      <ul>
+        <li><strong>Face ID / Touch ID</strong>：仅用于本机解锁应用，生物特征由系统安全隔区（Secure Enclave）处理，应用无法获取。</li>
+        <li><strong>相机与相册</strong>：仅在您主动为病程添加检验单或影像照片时请求，图片经加密保存在本机沙盒中。</li>
+        <li><strong>本地通知</strong>：仅用于在您本机触发复诊日程提醒，且锁屏通知默认隐藏患者真实姓名，防止旁人窥视。</li>
+        <li><strong>地图展示</strong>：「患者地图」完全使用 Apple 系统原生 <code>MapKit</code> 展示脱敏后的城市/片区级分布，不强制请求系统定位权限，亦不采集精确家庭住址。</li>
+      </ul>
+    </div>
+
+    <div class="card" id="support">
+      <h2>四、技术支持与数据删除（Support &amp; Contact）</h2>
+      <p>您可随时在应用内删除单条病程或患者档案，亦可直接卸载应用以彻底清除本机全部沙盒数据。</p>
+      <p>如您在使用、备份迁移或合规咨询方面需要帮助，请联系开发者技术支持邮箱：<a href="mailto:errior@gmail.com">errior@gmail.com</a>（通常 1–2 个工作日内回复）。</p>
+    </div>
+
+    <div class="card">
+      <h2>English Summary (For App Store Review)</h2>
+      <p><strong>MyPatients (我的患者)</strong> is an offline-first, local-only personal follow-up note and reminder productivity app for clinicians. It requires no account, connects to no developer backend, includes zero third-party analytics or ad SDKs, and collects zero user data (<code>NSPrivacyCollectedDataTypes = []</code>).</p>
+      <p>All notes, metrics, attachments, and schedules remain strictly on-device with iOS <code>NSFileProtectionComplete</code> encryption and optional user-passphrase AES-256-GCM local backups. The app is a personal productivity tool only and provides no medical diagnosis, clinical decision support, or treatment recommendations. Support: <a href="mailto:errior@gmail.com">errior@gmail.com</a>.</p>
+    </div>
+
+    <footer>© 2026 Zhiguo Zhao · 我的患者 (MyPatients)</footer>
+  </div>
+</body>
+</html>
